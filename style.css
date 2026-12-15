@@ -931,3 +931,9 @@ img{max-width:100%;}
 .miss-ph{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:24px;}
 .miss-ph img{width:150px;height:auto;background:#fff;border-radius:20px;padding:10px 18px;box-shadow:0 10px 30px -12px rgba(0,0,0,.35);}
 .miss-ph p{font-size:16px;font-weight:700;color:#fff;margin:0;}
+
+/* Photos remises, hébergées sur le site (images/) : aucun appel à un service extérieur */
+.hero-bg-img{background:url('images/accueil-hero.jpg') center 35%/cover;opacity:.55;}
+.qui-img-bg::before{background:url('images/qui-sommes-nous.jpg') center/cover;opacity:.4;}
+/* Petites cartes du haut de l'accueil : fond plus sombre pour rester lisibles sur la photo */
+.hero-sub-card{background:rgba(13,46,40,.78);}
