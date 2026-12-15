@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /envoyer.php
+Allow: /
+
+Sitemap: https://lysoa-ea.com/sitemap.xml
