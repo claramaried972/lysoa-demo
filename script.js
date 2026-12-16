@@ -87,51 +87,6 @@ document.querySelectorAll('.card-link').forEach(card => {
   });
 });
 
-/* ── Filtre des offres d'emploi (page Candidats) ─────────── */
-(function(){
-  const list = document.getElementById('job-list');
-  if(!list) return;
-  const search = document.getElementById('job-search');
-  const chips = document.querySelectorAll('.job-chip');
-  const info = document.getElementById('job-result-info');
-  const empty = document.getElementById('job-empty');
-  const reset = document.getElementById('job-reset');
-  const cards = () => list.querySelectorAll('.offre');
-  let filter = 'all';
-
-  // Compteurs calculés à partir des offres réellement présentes
-  document.querySelectorAll('[data-count]').forEach(c => {
-    const type = c.dataset.count;
-    c.textContent = [...cards()].filter(o => type === 'all' || o.dataset.type.split(' ').includes(type)).length;
-  });
-
-  function apply(){
-    const q = (search.value || '').toLowerCase().trim();
-    let visible = 0;
-    cards().forEach(card => {
-      const types = (card.dataset.type || '').split(' ');
-      const txt = ((card.dataset.text || '') + ' ' + card.textContent).toLowerCase();
-      const show = (filter === 'all' || types.includes(filter)) && (!q || txt.includes(q));
-      card.hidden = !show;
-      if(show) visible++;
-    });
-    info.textContent = visible === 0 ? 'Aucune offre trouvée' : visible + (visible > 1 ? ' offres correspondent' : ' offre correspond');
-    empty.hidden = visible !== 0;
-  }
-  chips.forEach(chip => chip.addEventListener('click', () => {
-    filter = chip.dataset.filter;
-    chips.forEach(c => { const on = c === chip; c.classList.toggle('active', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    apply();
-  }));
-  search.addEventListener('input', apply);
-  if(reset) reset.addEventListener('click', () => {
-    search.value = ''; filter = 'all';
-    chips.forEach(c => { const on = c.dataset.filter === 'all'; c.classList.toggle('active', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    apply(); search.focus();
-  });
-  apply();
-})();
-
 /* ── Actualités : état vide affiché seulement s'il n'y a aucun article ── */
 (function(){
   const list = document.getElementById('news-list'), empty = document.getElementById('news-empty');
