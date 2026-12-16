@@ -15,7 +15,7 @@
   .a11y-fab:hover,.a11y-fab:focus{background:linear-gradient(135deg,var(--vert),#0F6048);box-shadow:0 14px 32px -8px rgba(26,140,101,.7);}
   @keyframes fabPulse{0%,100%{box-shadow:0 10px 28px -6px rgba(26,140,101,.55),0 0 0 0 rgba(26,140,101,.45);}50%{box-shadow:0 10px 28px -6px rgba(26,140,101,.55),0 0 0 12px rgba(26,140,101,0);}}
 
-  .btn,.nav-icon-btn,.soc,.soc-icon,.cinfo,a.cinfo,button{min-height:44px;}
+  .btn,.nav-icon-btn,.soc,.soc-icon,.cinfo,a.cinfo,.job-chip,button{min-height:44px;}
   .nav-mobile-toggle{width:44px;height:44px;font-size:22px;border-radius:12px;}
 
   .topbar{padding:8px 14px;flex-wrap:wrap;gap:6px;}
@@ -133,6 +133,11 @@
   .svc-detail>div>p{font-size:14px;}
   .svc-badge-pill{font-size:14px;}
 
+  .job-toolbar{padding:14px;gap:12px;border-radius:14px;}
+  .job-search input{font-size:14px;padding:12px 14px 12px 40px;}
+  .job-filters{gap:6px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;margin:0 -14px;padding:0 14px;}
+  .job-filters::-webkit-scrollbar{display:none;}
+  .job-chip{flex-shrink:0;padding:9px 13px;font-size:14px;}
   .offre{flex-direction:column;align-items:stretch;gap:14px;padding:18px;}
   .offre>div{flex:none;}
   .offre h3{font-size:16px;}

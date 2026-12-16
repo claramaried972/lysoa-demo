@@ -162,7 +162,7 @@ body.a11y-readable *{font-family:'Atkinson Hyperlegible',sans-serif!important;}
 .eyebrow-light{display:inline-flex;align-items:center;gap:7px;background:var(--vc);border:1px solid rgba(26,140,101,.25);border-radius:999px;padding:5px 14px;margin-bottom:10px;}
 .eyebrow-light p{font-size:14px;font-weight:700;color:var(--vert);letter-spacing:.12em;text-transform:uppercase;}
 .sec-services h2{font-size:30px;font-weight:800;color:var(--nuit);}
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
 .svc-card{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--bord);transition:transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s cubic-bezier(.4,0,.2,1),background-color .3s cubic-bezier(.4,0,.2,1),border-color .3s cubic-bezier(.4,0,.2,1),color .3s cubic-bezier(.4,0,.2,1);cursor:pointer;box-shadow:0 2px 12px rgba(13,46,40,.05);}
 .svc-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(13,46,40,.13);border-color:rgba(26,140,101,.2);}
 .svc-top{padding:24px;display:flex;flex-direction:column;gap:10px;}
@@ -622,6 +622,31 @@ body.font-opendyslexic .a11y-section{font-size:14px;}
 .svc-feat span{display:flex;align-items:center;gap:6px;font-weight:600;}
 .svc-card .svc-bottom{margin-top:auto;border-top:1px solid var(--bord);padding-top:18px;}
 
+/* Offres d'emploi — toolbar de filtres */
+.job-toolbar{background:#fff;border:1px solid var(--bord);border-radius:18px;padding:18px 20px;margin-bottom:24px;display:grid;grid-template-columns:1.2fr 1.6fr auto;gap:18px;align-items:center;box-shadow:0 4px 14px -8px rgba(13,46,40,.1);}
+.job-search{position:relative;}
+.job-search-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--ts);pointer-events:none;}
+.job-search input{width:100%;padding:11px 14px 11px 38px;border:1.5px solid var(--bord);border-radius:11px;font-family:'Atkinson Hyperlegible',sans-serif;font-size:14px;color:var(--nuit);background:var(--fond);transition:border-color .25s,background .25s,box-shadow .25s;}
+.job-search input:focus{outline:none;border-color:var(--vert);background:#fff;box-shadow:0 0 0 4px rgba(26,140,101,.12);}
+.job-filters{display:flex;gap:8px;flex-wrap:wrap;}
+.job-chip{display:inline-flex;align-items:center;gap:8px;background:var(--fond);border:1.5px solid transparent;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--ts);cursor:pointer;font-family:inherit;transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease;}
+.job-chip:hover{background:#fff;border-color:var(--bord);color:var(--nuit);}
+.job-chip.active{background:var(--nuit);color:#fff;border-color:var(--nuit);box-shadow:0 6px 16px -8px rgba(13,46,40,.4);}
+.job-chip .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.job-chip .d-all{background:var(--nuit);}
+.job-chip .d-or{background:var(--orange);}
+.job-chip .d-v{background:var(--vert);}
+.job-chip .d-w{background:#A0A8B8;}
+.job-chip.active .dot{box-shadow:0 0 0 2px rgba(255,255,255,.25);}
+.job-chip-count{background:rgba(13,46,40,.08);color:var(--ts);padding:2px 7px;border-radius:999px;font-size:14px;font-weight:700;}
+.job-chip.active .job-chip-count{background:rgba(255,255,255,.18);color:#fff;}
+.job-result-info{font-size:14px;color:var(--ts);white-space:nowrap;}
+.job-result-info strong{color:var(--nuit);font-weight:800;}
+.job-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:48px 20px;background:#fff;border:1.5px dashed var(--bord);border-radius:18px;text-align:center;color:var(--ts);font-family:'Atkinson Hyperlegible',sans-serif;font-size:14px;}
+@media (max-width:960px){
+  .job-toolbar{grid-template-columns:1fr;}
+  .job-result-info{justify-self:start;}
+}
 
 /* ════════════════ RESPONSIVE ════════════════ */
 
@@ -645,7 +670,7 @@ body.font-opendyslexic .a11y-section{font-size:14px;}
   .qui{grid-template-columns:1fr;gap:32px;padding:60px 32px;}
   .qui-img{height:320px;}
   .kpi-grid{grid-template-columns:repeat(2,1fr);padding:0 32px;gap:18px;}
-  .svc-grid{grid-template-columns:repeat(3,1fr);}
+  .svc-grid{grid-template-columns:repeat(2,1fr);}
   .double-grid{grid-template-columns:1fr;}
   .temo-grid{grid-template-columns:1fr;}
   .g2,.g3{grid-template-columns:1fr 1fr;}
@@ -694,6 +719,9 @@ body.font-opendyslexic .a11y-section{font-size:14px;}
   .stepper{grid-template-columns:1fr;}
   .offre{flex-direction:column;align-items:flex-start;gap:14px;}
   .offre .btn{margin-left:0!important;}
+  .job-toolbar{grid-template-columns:1fr;padding:14px;}
+  .job-filters{gap:6px;}
+  .job-chip{padding:6px 11px;font-size:14px;}
   .ft-grid{grid-template-columns:1fr;gap:28px;padding:0 18px;}
   .ft-cta{padding:22px 18px;}
   .ft-cta-actions{flex-direction:column;width:100%;}
@@ -802,7 +830,7 @@ mark.todo{display:inline-block;background:#FFE14D;color:#1F1A00;font-family:'Atk
 .qui-label{font-size:14px;font-weight:600;color:var(--ts);margin-left:4px;}
 
 /* Offres : article + liste de tags */
-
+.offre[hidden],.job-empty[hidden]{display:none!important;}
 .offre .tags li{list-style:none;}
 
 /* Contact */
@@ -909,33 +937,3 @@ img{max-width:100%;}
 .qui-img-bg::before{background:url('images/qui-sommes-nous.jpg') center/cover;opacity:.4;}
 /* Petites cartes du haut de l'accueil : fond plus sombre pour rester lisibles sur la photo */
 .hero-sub-card{background:rgba(13,46,40,.78);}
-
-/* 3 pôles : 3 colonnes jusqu'à la tablette, puis une seule colonne (évite une carte seule sur une 2e ligne) */
-@media (max-width:767px){ .svc-grid{grid-template-columns:1fr;} }
-
-/* Corrections responsive (16/12) */
-@media (max-width:1024px){
-  .g4{grid-template-columns:repeat(2,1fr);}        /* valeurs (À propos) : 2 colonnes sur tablette */
-  .job-list{grid-template-columns:1fr;}             /* opportunités : une carte par ligne, bouton dans la carte */
-}
-@media (max-width:640px){
-  .g4{grid-template-columns:1fr;}                   /* une colonne sur téléphone (le texte était coupé) */
-}
-@media (max-width:1024px){
-  .job-list .offre{flex-direction:column;align-items:flex-start;gap:14px;}
-  .job-list .offre>div{width:100%;}
-  .job-list .btn-offre{margin-left:0;width:auto;max-width:100%;}
-}
-
-/* Page article (modèle) */
-.breadcrumb ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;font-size:14px;color:#8DCFB8;}
-.breadcrumb li+li::before{content:'›';margin-right:6px;color:#8DCFB8;}
-.breadcrumb a{color:#fff;text-decoration:underline;text-underline-offset:3px;}
-.article-meta{margin-top:4px;}
-.article-chapo{font-size:18px;line-height:1.7;color:var(--nuit);font-weight:600;}
-.article-figure{margin:28px 0;}
-.article-figure img,.article-img-ph{width:100%;aspect-ratio:16/9;border-radius:16px;object-fit:cover;display:block;}
-.article-img-ph{background:var(--vc);display:flex;align-items:center;justify-content:center;border:2px dashed var(--bord);}
-.article-figure figcaption{font-size:14px;color:var(--ts);margin-top:8px;}
-.article-back{margin-top:36px;}
-nav.breadcrumb{position:static;display:block;height:auto;padding:0;margin:0;background:none;border:none;box-shadow:none;z-index:auto;}

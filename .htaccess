@@ -1,8 +1,8 @@
 # ═══════════════════════════════════════════════════════════
-#  LYSOA — configuration Apache (hébergement du site)
+#  LYSOA — configuration Apache (o2switch)
 # ═══════════════════════════════════════════════════════════
 
-Options -Indexes -MultiViews
+Options -Indexes
 DirectoryIndex index.html
 AddDefaultCharset UTF-8
 ErrorDocument 404 /404.html
@@ -19,48 +19,30 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP_HOST} ^www\.lysoa-ea\.com$ [NC]
   RewriteRule ^ https://lysoa-ea.com%{REQUEST_URI} [L,R=301]
 
-  # 3. Fichiers cachés et documents de travail jamais servis
+  # 3. Fichiers cachés inaccessibles depuis le web
   #    (sauf .well-known, utilisé pour le certificat HTTPS)
   RewriteCond %{REQUEST_URI} !^/\.well-known/
   RewriteRule (^|/)\. - [F,L]
-  RewriteRule (^|/)(_archive/|.*\.md$) - [F,L]
 
-  # ── 4. Redirections 301 des anciennes adresses du site ──────
-  # Une ligne par ancienne adresse : retirer le # au début de la ligne
-  # et remplacer [À COMPLÉTER] par l'ancienne adresse (sans le nom de domaine,
-  # sans la barre « / » du début). Exemple réel : RewriteRule ^qui-sommes-nous/?$ /a-propos [R=301,L]
-  #
-  # RewriteRule ^[À COMPLÉTER : ancienne page d'accueil, si différente de /]/?$   /                 [R=301,L]
-  # RewriteRule ^[À COMPLÉTER : ancienne page « services »]/?$                   /services         [R=301,L]
-  # RewriteRule ^[À COMPLÉTER : ancienne page « entreprises / clients »]/?$      /clients          [R=301,L]
-  # RewriteRule ^[À COMPLÉTER : ancienne page « emploi / recrutement »]/?$       /candidats        [R=301,L]
-  # RewriteRule ^[À COMPLÉTER : ancienne page « qui sommes-nous »]/?$            /a-propos         [R=301,L]
-  # RewriteRule ^[À COMPLÉTER : ancienne page « contact »]/?$                    /contact          [R=301,L]
-  # RewriteRule ^[À COMPLÉTER : ancienne page « actualités / blog »]/?$          /actualites       [R=301,L]
-  # RewriteRule ^[À COMPLÉTER : anciennes mentions légales]/?$                   /mentions-legales [R=301,L]
-  #
-  # Anciens articles (8 sur le site actuel) : une ligne par article vers sa
-  # nouvelle adresse une fois repris, sinon vers la page Actualités :
-  # RewriteRule ^[À COMPLÉTER : adresse de l'article 1]/?$   /actualites   [R=301,L]
-  # RewriteRule ^[À COMPLÉTER : adresse de l'article 2]/?$   /actualites   [R=301,L]
-  # (… une ligne par article)
-
-  # ── 5. Adresses sans « .html » (/services, /candidats, /contact…) ──
-  # 5a. /index.html et / → / (une seule adresse pour l'accueil)
-  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
-  RewriteRule ^ / [R=301,L]
-  # 5b. Les anciennes adresses en .html redirigent vers l'adresse propre
-  RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?] [NC]
-  RewriteRule ^ /%1 [R=301,L,NE]
-  # 5c. Pas de barre finale : /services/ → /services
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^(.+)/$ /$1 [R=301,L]
-  # 5d. /services affiche le fichier services.html
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
-  RewriteRule ^([a-z0-9-]+)$ /$1.html [L]
+  # 4. Documents de travail jamais servis
+  RewriteRule (^|/)(A-VALIDER\.md|.*\.md)$ - [F,L]
 </IfModule>
+
+# ── Redirections 301 des anciennes adresses ──────────────────
+# Remplir avec la liste des pages et articles de l'ancien site
+# (à demander à l'hébergeur ou à relever dans Google Search Console),
+# puis retirer le # devant chaque ligne. Une ligne par ancienne adresse.
+#
+# Redirect 301 /ancienne-page-services/   https://lysoa-ea.com/services.html
+# Redirect 301 /nos-offres/               https://lysoa-ea.com/candidats.html
+# Redirect 301 /qui-sommes-nous/          https://lysoa-ea.com/a-propos.html
+# Redirect 301 /contactez-nous/           https://lysoa-ea.com/contact.html
+# Redirect 301 /actualites/               https://lysoa-ea.com/actualites.html
+# Redirect 301 /mentions-legales/         https://lysoa-ea.com/mentions-legales.html
+#
+# Articles de l'ancienne rubrique Actualités : soit une redirection par
+# article vers son nouvel emplacement, soit, à défaut, vers la page Actualités :
+# RedirectMatch 301 ^/category/actualites/.*$  https://lysoa-ea.com/actualites.html
 
 # ── Sécurité ─────────────────────────────────────────────────
 <IfModule mod_headers.c>
@@ -78,7 +60,6 @@ ErrorDocument 404 /404.html
   ExpiresByType text/css "access plus 1 week"
   ExpiresByType application/javascript "access plus 1 week"
   ExpiresByType image/png "access plus 1 month"
-  ExpiresByType image/jpeg "access plus 1 month"
   ExpiresByType image/svg+xml "access plus 1 month"
   ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>

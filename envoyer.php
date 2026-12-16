@@ -26,7 +26,7 @@ function retour(string $page): void {
     exit;
 }
 function erreur(string $code): void {
-    retour('/contact?erreur=' . $code . '#formulaire');
+    retour('contact.html?erreur=' . $code . '#formulaire');
 }
 function propre(string $v, int $max = 200): string {
     // supprime les retours à la ligne (protection contre l'injection d'en-têtes)
@@ -35,12 +35,12 @@ function propre(string $v, int $max = 200): string {
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
-    retour('/contact');
+    retour('contact.html');
 }
 
 // ── Anti-robot ───────────────────────────────────────────
 if (!empty($_POST['site_web'])) {
-    retour('/merci');                      // robot : on fait comme si tout allait bien
+    retour('merci.html');                      // robot : on fait comme si tout allait bien
 }
 $ouverture = (int)($_POST['ouverture'] ?? 0);
 $ecoule = time() - $ouverture;
@@ -129,4 +129,4 @@ $ok = mail(
     '-f' . EXPEDITEUR
 );
 
-$ok ? retour('/merci') : erreur('envoi');
+$ok ? retour('merci.html') : erreur('envoi');
