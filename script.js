@@ -14,6 +14,18 @@ const LYSOA = {
 
 document.querySelectorAll('[data-siret]').forEach(el => { el.textContent = LYSOA.siret; });
 
+/* ── Aperçu local ───────────────────────────────────────────
+   Sur le serveur, les pages ont des adresses propres (/services, /contact…).
+   Quand on ouvre les fichiers directement sur l'ordinateur (double-clic sur
+   index.html), ces adresses n'existent pas : on les remplace alors par le nom
+   du fichier (services.html…). Sans effet une fois le site en ligne. */
+if (location.protocol === 'file:') {
+  document.querySelectorAll('a[href^="/"]').forEach(a => {
+    const m = a.getAttribute('href').match(/^\/([a-z0-9-]*)([?#].*)?$/);
+    if (m) a.setAttribute('href', (m[1] || 'index') + '.html' + (m[2] || ''));
+  });
+}
+
 /* ── Menu mobile ─────────────────────────────────────────── */
 (function(){
   const btn = document.getElementById('nav-toggle');
